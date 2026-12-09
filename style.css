@@ -22,9 +22,10 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 .soft { background: var(--soft); }
 
 h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 2.25rem; }
 h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+h1 .line { display: block; white-space: nowrap; }
 .lead { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.5; }
 
 .skip { position: absolute; left: -999px; }
@@ -109,6 +110,7 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); color: var(-
 /* Phones */
 @media (max-width: 44rem) {
   .wrap { width: calc(100% - 2.5rem); }
+  h1 { font-size: min(2.2rem, 8.4vw); }
   .hero .wrap, .two, .two-up { grid-template-columns: 1fr; }
   .photo { order: -1; width: 11rem; aspect-ratio: 1; border-radius: 50%; }
   .two { gap: 1rem; }
