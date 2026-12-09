@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aliff Adam | Data Science Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Aliff Adam bin Sultan, Data Science student at Universiti Malaya.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#home">Aliff Adam</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Home -->
+    <section id="home" class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Muhammad Aliff Adam bin Sultan</h1>
+          <p class="role">Data Science student at Universiti Malaya</p>
+          <p>I like taking a messy dataset all the way to something people can use, like a dashboard that shows a shop which customers it's about to lose.</p>
+          <p>I'm looking for an internship from February to August 2027.</p>
+          <div class="actions">
+            <a class="button" href="#projects">View my projects</a>
+            <a class="button quiet" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <img class="photo" src="profile.jpg" alt="Portrait of Muhammad Aliff Adam bin Sultan" width="800" height="960">
+      </div>
+    </section>
+
+    <!-- 2. About Me -->
+    <section id="about">
+      <div class="wrap narrow">
+        <h2>About me</h2>
+        <p class="lead">I'm a third-year Computer Science (Data Science) student, and I'm most interested in machine learning for finance and healthcare.</p>
+        <div class="two">
+          <p>For my final year project, I'm studying how events like conflicts, floods and haze affect the share prices of companies on Bursa Malaysia.</p>
+          <p>Outside class, I join data competitions, including the ExxonMobil DataWorks Challenge 2026. I also lead logistics for a college caving trip for about 88 students.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Technical Skills -->
+    <section id="skills" class="soft">
+      <div class="wrap">
+        <h2>Technical skills</h2>
+        <div class="grid three">
+          <div class="card">
+            <h3>Programming languages</h3>
+            <ul class="tags"><li>Python</li><li>SQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="card">
+            <h3>Software and tools</h3>
+            <ul class="tags"><li>Power BI</li><li>Tableau</li><li>SAS Viya</li><li>Excel</li><li>Streamlit</li><li>Docker</li><li>Git and GitHub</li><li>VS Code</li></ul>
+          </div>
+          <div class="card">
+            <h3>Data science</h3>
+            <ul class="tags"><li>Machine learning</li><li>Data cleaning</li><li>Statistics</li><li>Natural language processing</li><li>Data visualisation</li><li>Big data with Hive and HBase</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="grid two-up">
+          <article class="project wide">
+            <div class="text">
+              <h3>Retail Customer Analytics</h3>
+              <p>Predicts which customers a shop is about to lose and how much revenue goes with them. I cleaned about one million transactions in SQL, trained the model, and built the dashboard.</p>
+              <ul class="tags"><li>Python</li><li>SQL</li><li>scikit-learn</li><li>SHAP</li></ul>
+              <a class="more" href="https://github.com/alepadam/retail-customer-analytic" aria-label="View Retail Customer Analytics on GitHub">View on GitHub</a>
+            </div>
+            <img src="retail-dashboard.png" alt="Dashboard showing 5,281 customers, $7.6M predicted value and $770.2K revenue at risk" width="1664" height="1237">
+          </article>
+          <article class="project">
+            <svg viewBox="0 0 400 240" role="img" aria-label="Splitting by scan puts the same patient in both training and test data. Splitting by patient keeps them apart.">
+              <text x="36" y="34">Usual split: by scan</text>
+              <text x="224" y="34">My split: by patient</text>
+              <path class="train" d="M36 59h140M36 81h140M36 103h140M36 125h140M36 147h140M36 169h140"/>
+              <path class="train" d="M224 59h140M224 81h140M224 103h140M224 125h140M224 147h140M224 169h140"/>
+              <path class="test" d="M36 59h14M126 59h14M90 81h14M144 81h14M54 103h14M108 103h14M36 125h14M162 125h14M72 147h14M126 147h14M54 169h14M144 169h14"/>
+              <path class="test" d="M224 81h140M224 147h140"/>
+              <path class="train" d="M36 210h14"/><text x="58" y="215">Training</text>
+              <path class="test" d="M134 210h14"/><text x="156" y="215">Test</text>
+              <text x="224" y="215">Each row is one patient</text>
+            </svg>
+            <div class="text">
+              <h3>TumorSight</h3>
+              <p>Sorts brain MRI scans into three tumour types or no tumour. It tests only on patients the model has never seen, so the accuracy isn't inflated.</p>
+              <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Streamlit</li></ul>
+              <a class="more" href="https://github.com/alepadam/TumorSight" aria-label="View TumorSight on GitHub">View on GitHub</a>
+            </div>
+          </article>
+          <article class="project">
+            <svg viewBox="0 0 400 240" role="img" aria-label="The five strongest predictors of diabetes risk: general health, high blood pressure, body mass index, age and high cholesterol.">
+              <text x="36" y="34">What predicts diabetes risk most</text>
+              <text x="168" y="72" text-anchor="end">General health</text><rect class="b" x="182" y="60" width="184" height="16" rx="4"/>
+              <text x="168" y="104" text-anchor="end">High blood pressure</text><rect class="a" x="182" y="92" width="161" height="16" rx="4"/>
+              <text x="168" y="136" text-anchor="end">Body mass index</text><rect class="a" x="182" y="124" width="135" height="16" rx="4"/>
+              <text x="168" y="168" text-anchor="end">Age</text><rect class="a" x="182" y="156" width="131" height="16" rx="4"/>
+              <text x="168" y="200" text-anchor="end">High cholesterol</text><rect class="a" x="182" y="188" width="92" height="16" rx="4"/>
+            </svg>
+            <div class="text">
+              <h3>Diabetes Risk Prediction</h3>
+              <p>Estimates diabetes risk from a health survey, with no lab test. It's built on 253,680 responses and shows which answers raised the risk.</p>
+              <ul class="tags"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>Streamlit</li></ul>
+              <a class="more" href="https://github.com/alepadam/diabetes-risk-prediction" aria-label="View Diabetes Risk Prediction on GitHub">View on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education -->
+    <section id="education" class="soft">
+      <div class="wrap">
+        <h2>Education</h2>
+        <div class="card degree">
+          <div>
+            <h3>Bachelor of Computer Science (Data Science)</h3>
+            <p>Universiti Malaya, Faculty of Computer Science and Information Technology</p>
+          </div>
+          <p class="when">Expected graduation<br><strong>February 2028</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Information -->
+    <section id="contact">
+      <div class="wrap narrow contact">
+        <h2>Contact</h2>
+        <p class="lead">Have an internship or a project in mind? Send me an email.</p>
+        <a class="button" href="mailto:matlepdam@gmail.com">matlepdam@gmail.com</a>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/lepdam">LinkedIn</a></li>
+          <li><a href="https://github.com/alepadam">GitHub</a></li>
+          <li>Kuala Lumpur, Malaysia</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Muhammad Aliff Adam bin Sultan. Hosted on GitHub Pages.</div></footer>
+</body>
+</html>
