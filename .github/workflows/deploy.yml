@@ -1,0 +1,54 @@
+name: Test and deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test website (CI)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Check that all files exist
+        run: ls index.html style.css profile.jpg retail-dashboard.png
+
+      - name: Check the HTML for errors
+        run: npx --yes htmlhint@1.9.2 index.html
+
+      - name: Check that all six sections exist
+        run: |
+          for id in home about skills projects education contact; do
+            grep -q "<section id=\"$id\"" index.html || { echo "Missing section: $id"; exit 1; }
+          done
+          echo "All six sections found"
+
+      - name: Package the website
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+  deploy:
+    name: Deploy to GitHub Pages (CD)
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
